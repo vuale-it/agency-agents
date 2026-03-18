@@ -57,6 +57,10 @@ dist/
 build/
 *.egg-info/
 
+# Git worktrees
+.worktrees/
+worktrees/
+
 # Personal notes and scratch files
 scratch/
 notes/
