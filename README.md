@@ -64,6 +64,47 @@ See the [Multi-Tool Integrations](#-multi-tool-integrations) section below for f
 
 ---
 
+## 🚀 Full Product Pipeline (Claude Code)
+
+Go from raw product idea to functional application using the agency's agents in Claude Code.
+
+**Setup (one time):**
+```bash
+./scripts/install.sh --tool claude-code
+# Installs all 152 agents to ~/.claude/agents/
+```
+
+**Start a new project:**
+```bash
+./scripts/new-project.sh my-product-slug
+```
+
+**Run the Discovery Phase** — follow [`strategy/claude-code/idea-to-spec.md`](strategy/claude-code/idea-to-spec.md):
+
+In Claude Code, activate (can run in parallel):
+- `@trend-researcher` — market intelligence + competitor analysis
+- `@feedback-synthesizer` — user pain points + jobs to be done
+
+Then sequentially:
+- `@product-manager` — lean PRD with features + acceptance criteria
+
+**Validate and launch:**
+```bash
+./tests/validate-spec.sh project-specs/my-product-slug-setup.md
+```
+
+Then in Claude Code (in the target project directory):
+```
+Please spawn an agents-orchestrator to execute complete development pipeline for
+project-specs/my-product-slug-setup.md. Run autonomous workflow:
+project-manager-senior → ArchitectUX → [Developer ↔ EvidenceQA task-by-task loop]
+→ testing-reality-checker. Each task must pass QA before advancing.
+```
+
+**Full guide:** [`strategy/claude-code/full-pipeline.md`](strategy/claude-code/full-pipeline.md)
+
+---
+
 ## 🎨 The Agency Roster
 
 ### 💻 Engineering Division
